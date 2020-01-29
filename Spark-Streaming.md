@@ -28,6 +28,8 @@
 # 스파크 스트리밍
 ## 스파크의 스트리밍 API
 ### DStream API
+<img width="700" alt="streaming-flow" src="https://user-images.githubusercontent.com/19989706/73357531-e5dfa180-42df-11ea-9399-6d4ccc76da88.png">
+
 * DStream은 시간별로 도착한 데이터들의 연속적인 모음이며 내부적으로 각각의 DStream은 각 시간별로 도착한 RDD들의 연속적인 모음
 * 맵, 리듀스 그리고 필터 같은 연산을 기반으로 하는 함수형 API를 제공
 * 처리 시간 기준으로 동작
@@ -35,6 +37,8 @@
 * 마이크로 배치 형태로만 동작
 
 ### 구조적 스트리밍 (Structured Streaming)
+<img width="700" alt="structured-streaming-stream-as-a-table" src="https://user-images.githubusercontent.com/19989706/73357561-f42dbd80-42df-11ea-9ba2-e336b664737b.png">
+
 * 구조적 스트리밍은 스파크 SQL 엔진 기반의 스트림 처리 프레임워크이며 스파크의 구조적 API (DataFrame, Dataset, SQL)를 사용
 * 구조적 스트리밍의 핵심 아이디어는 스트림 데이터를 데이터가 계속해서 추가되는 테이블처럼 다루는 것
 * 함수형 연산을 효율적으로 처리할 수 있는 SQL 형태의 관계형 연산
@@ -47,12 +51,17 @@
 **트랜스포메이션 (transformation)**
 * 스파크의 데이터 구조는 불변성 (immutable)이며 데이터 구조를 변경하기 위해 사용하는 명령을 트랜스포메이션이라 부른다
 * 트랜스포메이션 유형
-  * 좁은 의존성 (narrow dependency)
-    * 좁은 트랜스포메이션은 각 입력 파티션이 하나의 출력 파티션에만 영향을 미친다
-    * 모든 작업이 메모리에서 일어난다
-  * 넓은 의존성 (wide dependency)
-    * 넓은 트랜스포케이션은 하나의 입력 파티션이 여러 출력에 영향을 미친다
-    * 파티션을 교환하는 셔플 (shuffle)의 결과를 디스크에 저장한다
+<img width="200" alt="narrow dependency" src="https://user-images.githubusercontent.com/19989706/73358052-1ffd7300-42e1-11ea-8594-48059e424616.png">
+
+* 좁은 의존성 (narrow dependency)
+  * 좁은 트랜스포메이션은 각 입력 파티션이 하나의 출력 파티션에만 영향을 미친다
+  * 모든 작업이 메모리에서 일어난다
+
+<img width="200" alt="wide dependency" src="https://user-images.githubusercontent.com/19989706/73358116-47544000-42e1-11ea-982d-0eb20c0b3ba5.png">
+
+* 넓은 의존성 (wide dependency)
+  * 넓은 트랜스포케이션은 하나의 입력 파티션이 여러 출력에 영향을 미친다
+  * 파티션을 교환하는 셔플 (shuffle)의 결과를 디스크에 저장한다
 
 **액션 (action)**
 * 액션은 일련의 트랜스포메이션으로부터 결과를 계산하도록 지시하는 명령
