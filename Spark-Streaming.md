@@ -5,9 +5,14 @@
 
 ## 스트림 처리의 핵심 설계 개념
 ### 연속형 처리와 마이크로 배치 처리
+<img width="400" alt="One record at a time" src="https://user-images.githubusercontent.com/19989706/73357131-1d9a1980-42df-11ea-9fe2-08101b3dd280.png">
+
 * 연속형 처리: 레코드별로 데이터를 처리
   * 장점: 신규 메시지에 즉시 반응하기 때문에 전체 입력량이 비교적 적을 때 가장 빠르게 응답
   * 단점: 레코드 단위 부하가 매우 크기 때문에 최대 처리량이 적다
+
+<img width="440" alt="Microbatches of Dataframes" src="https://user-images.githubusercontent.com/19989706/73357140-1f63dd00-42df-11ea-976e-4597dd0d027e.png">
+
 * 마이크로 배치: 입력 데이터를 작은 배치로 모으기 위해 대기
   * 장점: 배치 잡 실행 방식과 유사하게 다수의 분산 태스크를 이용해 각 배치를 병렬로 처리하기 때문에 처리량이 크다
   * 단점: 마이크로 배치를 모으기 위한 시간이 필요하므로 기본적인 지연시간이 발생한다
